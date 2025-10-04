@@ -23,18 +23,20 @@ public class StudentController {
     public ResponseEntity<List<StudentDto>> getStudents() {
         return ResponseEntity.ok(studentService.getAllStudents()) ;
     }
-
+  //byid
     @GetMapping("/student/{id}")
     public ResponseEntity<StudentDto> getStudentById(@PathVariable Long id){
         return ResponseEntity.status(HttpStatus.OK).body(studentService.getStudentByID(id));
     }
-
+   //post
     @PostMapping("/students")
     public ResponseEntity<StudentDto> createStudent(@RequestBody AddStudentRequestDto addStudentRequestDto){
         return ResponseEntity.status(HttpStatus.CREATED).body(studentService.createNewStudent(addStudentRequestDto));
 
     }
 
+
+    //delete
     @DeleteMapping("/student/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id){
         studentService.deleteById(id);
@@ -42,11 +44,13 @@ public class StudentController {
 
     }
 
+    //push
     @PutMapping("/student/{id}")
     public ResponseEntity<StudentDto> updateStudent(@PathVariable Long id,@RequestBody AddStudentRequestDto addStudentRequestDto){
         return ResponseEntity.status(HttpStatus.OK).body(studentService.updateStudent(id,addStudentRequestDto));
     }
 
+    //patch
     @PatchMapping("student/{id}")
     public ResponseEntity<StudentDto> updateNewStudent(@PathVariable Long id, @RequestBody Map<String,Object> updates){
         return ResponseEntity.status(HttpStatus.OK).body(studentService.updateNewStudent(id,updates));
